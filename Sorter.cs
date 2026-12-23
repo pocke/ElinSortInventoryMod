@@ -19,17 +19,26 @@ class Sorter
 
         return containers.Where(container =>
         {
-            var name = container.Name;
-            foreach (var pattern in Settings.IgnoredContainerPattern)
+            var pattern = FindIgnorePattern(container);
+            if (pattern != null)
             {
-                if (name.Contains(pattern))
-                {
-                    SortInventory.Log($"Ignoring container '{name}' matching pattern '{pattern}'");
-                    return false;
-                }
+                SortInventory.Log($"Ignoring container '{container.Name}' matching pattern '{pattern}'");
             }
-            return true;
+            return pattern == null;
         });
+    }
+
+    // The game only allows empty containers to be nested in another container. See InvOwner.Transaction.IsValid.
+    protected static bool IsMovableContainer(Thing t)
+    {
+        return IsOpenContainer(t)
+            && t.things.Count == 0
+            && !t.isEquipped
+            && !t.IsHotItem
+            && t.trait is not TraitToolBelt
+            && !LayerInventory.IsOpen(t)
+            && !HasDistributionSettings(t)
+            && FindIgnorePattern(t) == null;
     }
 
     public static UIInventory GetUIInventoryForCard(Card card, LayerInventory backpack)
@@ -64,6 +73,25 @@ class Sorter
                 }
             }
         }
+    }
+
+    // Save data exists for every container that has been opened, so its presence does not mean it is configured.
+    private static bool HasDistributionSettings(Thing container)
+    {
+        var data = container.GetWindowSaveData();
+        return data != null
+            && (data.priority != 0
+                || data.flag != ContainerFlag.none
+                || data.advDistribution
+                || data.userFilter
+                || data.onlyRottable
+                || data.noRotten);
+    }
+
+    private static string FindIgnorePattern(Thing container)
+    {
+        var name = container.Name;
+        return Settings.IgnoredContainerPattern.FirstOrDefault(pattern => name.Contains(pattern));
     }
 
     private static bool IsContainerLocked(Thing container)

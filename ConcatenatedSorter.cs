@@ -53,6 +53,12 @@ class ConcatenatedSorter : Sorter
         var containers = GetContainersFromBackpack(backpack).ToList<Card>();
         containers.Add(EClass.pc);
 
+        // Fixed before anything moves: a container emptied during sorting is still a destination.
+        // Movable ones must not be destinations, or they would be filled after being nested in another container.
+        var movableContainers = new HashSet<Card>(containers.SelectMany(c => c.things).Where(IsMovableContainer));
+        containers.RemoveAll(movableContainers.Contains);
+        SortInventory.Log($"Empty containers excluded from destinations: {string.Join(", ", movableContainers)}");
+
         var grouped = containers.GroupBy(t => t.GetWindowSaveData(), new HashSetComparer());
         foreach (var group in grouped)
         {
@@ -74,7 +80,7 @@ class ConcatenatedSorter : Sorter
             var tmpContainer = new List<Thing>();
             foreach (var container in group)
             {
-                foreach (var t in container.things.Where(t => !t.isEquipped && !t.IsHotItem && !t.IsContainer).ToList())
+                foreach (var t in container.things.Where(t => !t.isEquipped && !t.IsHotItem && (!t.IsContainer || movableContainers.Contains(t))).ToList())
                 {
                     // TODO: TryStack
                     SortInventory.Log($"Moving {t} from {container} to tmpContainer");

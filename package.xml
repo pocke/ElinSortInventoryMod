@@ -38,6 +38,10 @@ concatモードでは複数のコンテナを1つのコンテナとして扱っ�
 
 また、別の振り分け設定を持つコンテナは別のコンテナとして扱われます。これによって、例えばなま物を保存するためのクーラーボックスの中身が他のコンテナと混ざることはありません。
 
+空のコンテナは、ウィンドウを閉じていれば通常のアイテムと同じようにソートされ、同じ設定を持つコンテナ (メインのインベントリを含む) の間を移動します。移動の対象になる空のコンテナの中には、ソートでアイテムが入りません。
+振り分け設定を変更したコンテナは、空でも移動しません。ゲームがクーラーボックスに自動で付ける、腐るものだけを入れる設定も振り分け設定に含みます。
+中身の入ったコンテナ、鍵のかかったコンテナ、IgnoredContainerPatternに一致するコンテナ、ツールベルトとその中のコンテナ、装備中やホットバーのコンテナも移動しません。
+
 ------------------
 
 This MOD adds a shortcut key to sort all containers in the inventory at once.
@@ -68,6 +72,10 @@ Normally, each container is sorted independently. As a result, even after sortin
 In concat mode, multiple containers are treated as a single container for sorting, allowing the same type of items to be arranged consecutively.
 
 Additionally, containers with different distribution settings are treated as separate containers. This ensures, for example, that the contents of a cooler box used to store perishables do not mix with other containers.
+
+Empty containers whose windows are closed are sorted like ordinary items, and are moved among containers with the same settings, including the main inventory. Sorting does not put items into these empty containers.
+Containers whose distribution settings have been changed are not moved even if they are empty. This includes the perishables-only setting that the game automatically adds to cooler boxes.
+Containers that have contents, are locked, match IgnoredContainerPattern, are equipped or on the hotbar, and the toolbelt and containers in it are not moved either.
 
 ------------------
 
