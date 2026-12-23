@@ -37,6 +37,7 @@ class Sorter
             && !t.IsHotItem
             && t.trait is not TraitToolBelt
             && !LayerInventory.IsOpen(t)
+            && !HasDistributionSettings(t)
             && FindIgnorePattern(t) == null;
     }
 
@@ -72,6 +73,19 @@ class Sorter
                 }
             }
         }
+    }
+
+    // Save data exists for every container that has been opened, so its presence does not mean it is configured.
+    private static bool HasDistributionSettings(Thing container)
+    {
+        var data = container.GetWindowSaveData();
+        return data != null
+            && (data.priority != 0
+                || data.flag != ContainerFlag.none
+                || data.advDistribution
+                || data.userFilter
+                || data.onlyRottable
+                || data.noRotten);
     }
 
     private static string FindIgnorePattern(Thing container)
