@@ -14,6 +14,8 @@ public static class Settings
 
     public static ConfigEntry<string> ignoredContainerPattern;
 
+    public static ConfigEntry<bool> ignoreMainInventory;
+
     public static KeyCode KeyCode
     {
         get { return keyCode.Value; }
@@ -36,5 +38,11 @@ public static class Settings
     {
         get { return ignoredContainerPattern.Value.Split(',').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToList(); }
         set { ignoredContainerPattern.Value = string.Join(",", value); }
+    }
+
+    public static bool IgnoreMainInventory
+    {
+        get { return ignoreMainInventory.Value; }
+        set { ignoreMainInventory.Value = value; }
     }
 }

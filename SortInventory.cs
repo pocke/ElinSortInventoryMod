@@ -12,7 +12,7 @@ internal static class ModInfo
 {
     internal const string Guid = "me.pocke.sort-inventory";
     internal const string Name = "Sort Inventory";
-    internal const string Version = "1.2.0";
+    internal const string Version = "1.3.0";
 }
 
 [BepInPlugin(ModInfo.Guid, ModInfo.Name, ModInfo.Version)]
@@ -28,6 +28,7 @@ internal class SortInventory : BaseUnityPlugin
         Settings.keyCodeMod = Config.Bind("Settings", "KeyCodeMod", KeyCode.LeftAlt, new ConfigDescription("Modifier key to sort the inventory. If None is specified, it does not require a modifier key.", null, null));
         Settings.concatContainers = Config.Bind("Settings", "ConcatContainers", false, new ConfigDescription("If true, it treats containers having the same settings as one container. If false (default), it sorts containers independently.", null, null));
         Settings.ignoredContainerPattern = Config.Bind("Settings", "IgnoredContainerPattern", "", new ConfigDescription("If specified, containers whose names match this pattern will be ignored when sorting. The patterns are a comma-separated strings.", null, null));
+        Settings.ignoreMainInventory = Config.Bind("Settings", "IgnoreMainInventory", false, new ConfigDescription("If true, items directly in the main inventory will be ignored when sorting. Containers in the main inventory are still sorted.", null, null));
     }
 
     private void Update()
@@ -51,6 +52,11 @@ internal class SortInventory : BaseUnityPlugin
             Log("No backpack found.");
             SE.CancelAction();
             return;
+        }
+
+        if (Settings.IgnoreMainInventory)
+        {
+            Log("Ignoring the main inventory");
         }
 
         if (Settings.ConcatContainers)

@@ -55,13 +55,20 @@ class ConcatenatedSorter : Sorter
 
         // Fixed before anything moves: a container emptied during sorting is still a destination.
         // Movable ones must not be destinations, or they would be filled after being nested in another container.
-        var movableContainers = new HashSet<Card>(containers.SelectMany(c => c.things).Where(IsMovableContainer));
+        var movableContainers = new HashSet<Card>(containers.Where(c => !IsIgnoredMainInventory(c)).SelectMany(c => c.things).Where(IsMovableContainer));
         containers.RemoveAll(movableContainers.Contains);
         SortInventory.Log($"Empty containers excluded from destinations: {string.Join(", ", movableContainers)}");
 
         var grouped = containers.GroupBy(t => t.GetWindowSaveData(), new HashSetComparer());
         foreach (var group in grouped)
         {
+            var targets = group.Where(c => !IsIgnoredMainInventory(c)).ToList();
+            if (targets.Count == 0)
+            {
+                continue;
+            }
+
+            // Closed containers have no UI. The main inventory provides the sort settings for them even if it is ignored.
             var ui = group.Select(container => GetUIInventoryForCard(container, backpack)).FirstOrDefault(ui => ui != null);
             if (ui == null)
             {
@@ -69,16 +76,16 @@ class ConcatenatedSorter : Sorter
                 continue;
             }
 
-            SortInventory.Log($"Sorting group with {group.Count()} containers; ${group.First()}");
+            SortInventory.Log($"Sorting group with {targets.Count} containers; ${targets[0]}");
 
-            if (group.Count() == 1)
+            if (targets.Count == 1 && ui == GetUIInventoryForCard(targets[0], backpack))
             {
                 ui.Sort();
                 continue;
             }
 
             var tmpContainer = new List<Thing>();
-            foreach (var container in group)
+            foreach (var container in targets)
             {
                 foreach (var t in container.things.Where(t => !t.isEquipped && !t.IsHotItem && (!t.IsContainer || movableContainers.Contains(t))).ToList())
                 {
@@ -92,7 +99,7 @@ class ConcatenatedSorter : Sorter
 
             tmpContainer.Sort(SortMode(ui), SortOrder(ui));
 
-            var dests = SortContainers(group).ToList();
+            var dests = SortContainers(targets).ToList();
             var dest = dests[0];
             dests.RemoveAt(0);
 
@@ -106,6 +113,11 @@ class ConcatenatedSorter : Sorter
                 dest.AddThing(t);
             }
         }
+    }
+
+    private static bool IsIgnoredMainInventory(Card container)
+    {
+        return Settings.IgnoreMainInventory && container == EClass.pc;
     }
 
     public static IEnumerable<Card> SortContainers(IEnumerable<Card> containers)

@@ -7,7 +7,10 @@ class IndependentSorter : Sorter
 {
     public static void Sort(LayerInventory backpack)
     {
-        backpack.invs[0].Sort();
+        if (!Settings.IgnoreMainInventory)
+        {
+            backpack.invs[0].Sort();
+        }
 
         var containers = GetContainersFromBackpack(backpack);
         var uis = GetUIInventoryForThings(containers);
