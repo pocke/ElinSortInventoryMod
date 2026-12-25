@@ -28,6 +28,10 @@
 * ConcatContainers: 後述するconcatモードを有効にします。
     * デフォルト: false
     * concatモードが無効の場合、各コンテナのソートボタンを1つ1つクリックするのと同じ動作をします。
+* IgnoreMainInventory: trueにすると、メインのインベントリに直接入っているアイテムをソートしません。
+    * デフォルト: false
+    * メインのインベントリの中にあるコンテナの中身は、falseのときと同じようにソートします。concatモードが無効の場合、ソートするのはウィンドウを開いているコンテナだけです。
+    * concatモードでは、メインのインベントリと他のコンテナの間でアイテムを移動しません。メインのインベントリに直接入っている空のコンテナも移動せず、同じ設定を持つ他のコンテナのアイテムが中に入ることがあります。
 
 ## concatモード
 
@@ -63,6 +67,10 @@ The configuration file is located at `SteamLibrary\steamapps\common\Elin\BepInEx
 * ConcatContainers: Enables the concat mode described below.
     * Default: false
     * If concat mode is disabled, it behaves the same as clicking the sort button for each container one by one.
+* IgnoreMainInventory: If true, items directly in the main inventory are not sorted.
+    * Default: false
+    * The contents of containers in the main inventory are sorted in the same way as when it is false. If concat mode is disabled, only containers whose windows are open are sorted.
+    * In concat mode, items are not moved between the main inventory and other containers. Empty containers directly in the main inventory are not moved either, and items from other containers with the same settings may be put into them.
 
 ## Concat Mode
 
