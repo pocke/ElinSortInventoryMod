@@ -16,24 +16,42 @@
 
 このMODはそのような問題を解決します！ このMODによって追加されるショートカットキーを実行すると、一発でインベントリ内のすべてのコンテナをソートします。
 
-## 設定
+[h2]設定[/h2]
 
 設定ファイルは`SteamLibrary\steamapps\common\Elin\BepInEx\config\me.pocke.sort-inventory.cfg`にあります。
 
-* KeyCode: ショートカットキーに使用するキーを指定します。
-    * デフォルト: S
-* KeyCodeMod: ショートカットキーに使用する修飾キーを指定します。
-    * デフォルト: LeftAlt
-    * None が指定された場合、修飾キーなしで動作します。
-* ConcatContainers: 後述するconcatモードを有効にします。
-    * デフォルト: false
-    * concatモードが無効の場合、各コンテナのソートボタンを1つ1つクリックするのと同じ動作をします。
-* IgnoreMainInventory: trueにすると、メインのインベントリに直接入っているアイテムをソートしません。
-    * デフォルト: false
-    * メインのインベントリの中にあるコンテナの中身は、falseのときと同じようにソートします。concatモードが無効の場合、ソートするのはウィンドウを開いているコンテナだけです。
-    * concatモードでは、メインのインベントリと他のコンテナの間でアイテムを移動しません。メインのインベントリに直接入っている空のコンテナも移動せず、同じ設定を持つ他のコンテナのアイテムが中に入ることがあります。
+[h3]KeyCode[/h3]
 
-## concatモード
+ショートカットキーに使用するキーを指定します。
+デフォルト: S
+
+[h3]KeyCodeMod[/h3]
+
+ショートカットキーに使用する修飾キーを指定します。
+デフォルト: LeftAlt
+None が指定された場合、修飾キーなしで動作します。
+
+[h3]IgnoredContainerPattern[/h3]
+
+カンマ区切りの文字列で、ソートの対象外にしたいコンテナの名前を指定します。
+デフォルト: 空文字列
+
+
+コンテナ名が指定した文字列を含む場合、そのコンテナはこのMODによってソートされません。
+コンテナ名は各アイテムのデフォルトの名前(例: 頑丈な箱)か、プレイヤーが設定した名前を参照します。
+
+[h3]IgnoreMainInventory[/h3]
+
+trueにすると、メインのインベントリに直接入っているアイテムをソートの対象外にします。
+デフォルト: false
+
+[h3]ConcatContainers[/h3]
+
+後述するconcatモードを有効にします。
+デフォルト: false
+concatモードが無効の場合、各コンテナのソートボタンを1つ1つクリックするのと同じ動作をします。
+
+[h2]concatモード[/h2]
 
 concatモードを有効にすると、インベントリ内の同じ設定を持つコンテナを1つのコンテナとして扱ってソートします。
 
@@ -42,11 +60,8 @@ concatモードでは複数のコンテナを1つのコンテナとして扱っ�
 
 また、別の振り分け設定を持つコンテナは別のコンテナとして扱われます。これによって、例えばなま物を保存するためのクーラーボックスの中身が他のコンテナと混ざることはありません。
 
-空のコンテナは、ウィンドウを閉じていれば通常のアイテムと同じようにソートされ、同じ設定を持つコンテナ (メインのインベントリを含む) の間を移動します。移動の対象になる空のコンテナの中には、ソートでアイテムが入りません。
-振り分け設定を変更したコンテナは、空でも移動しません。ゲームがクーラーボックスに自動で付ける、腐るものだけを入れる設定も振り分け設定に含みます。
-中身の入ったコンテナ、鍵のかかったコンテナ、IgnoredContainerPatternに一致するコンテナ、ツールベルトとその中のコンテナ、装備中やホットバーのコンテナも移動しません。
+[hr][/hr]
 
-------------------
 
 This MOD adds a shortcut key to sort all containers in the inventory at once.
 
@@ -55,24 +70,41 @@ You can always enable sorting, but doing so makes it inconvenient because you ca
 
 This MOD solves such problems! By executing the shortcut key added by this MOD, you can sort all containers in the inventory at once.
 
-## Settings
+[h2]Settings[/h2]
 
 The configuration file is located at `SteamLibrary\steamapps\common\Elin\BepInEx\config\me.pocke.sort-inventory.cfg`.
 
-* KeyCode: Specifies the key to use for the shortcut key.
-    * Default: S
-* KeyCodeMod: Specifies the modifier key to use for the shortcut key.
-    * Default: LeftAlt
-    * If "None" is specified, it works without a modifier key.
-* ConcatContainers: Enables the concat mode described below.
-    * Default: false
-    * If concat mode is disabled, it behaves the same as clicking the sort button for each container one by one.
-* IgnoreMainInventory: If true, items directly in the main inventory are not sorted.
-    * Default: false
-    * The contents of containers in the main inventory are sorted in the same way as when it is false. If concat mode is disabled, only containers whose windows are open are sorted.
-    * In concat mode, items are not moved between the main inventory and other containers. Empty containers directly in the main inventory are not moved either, and items from other containers with the same settings may be put into them.
+[h3]KeyCode[/h3]
 
-## Concat Mode
+Specifies the key to use for the shortcut key.
+Default: S
+
+[h3]KeyCodeMod[/h3]
+
+Specifies the modifier key to use for the shortcut key.
+Default: LeftAlt
+If "None" is specified, it works without a modifier key.
+
+[h3]IgnoredContainerPattern[/h3]
+
+A comma-separated string that specifies the names of containers you want to exclude from sorting.
+Default: Empty string
+
+If the container name contains the specified string, that container will not be sorted by this MOD.
+The container name refers to the default name of each item (e.g., sturdy box) or the name set by the player.
+
+[h3]IgnoreMainInventory[/h3]
+
+If true, items directly in the main inventory are excluded from sorting.
+Default: false
+
+[h3]ConcatContainers[/h3]
+
+Enables the concat mode described below.
+Default: false
+If concat mode is disabled, it behaves the same as clicking the sort button for each container one by one.
+
+[h2]Concat Mode[/h2]
 
 When concat mode is enabled, containers in the inventory with the same settings are treated as a single container for sorting.
 
@@ -81,11 +113,7 @@ In concat mode, multiple containers are treated as a single container for sortin
 
 Additionally, containers with different distribution settings are treated as separate containers. This ensures, for example, that the contents of a cooler box used to store perishables do not mix with other containers.
 
-Empty containers whose windows are closed are sorted like ordinary items, and are moved among containers with the same settings, including the main inventory. Sorting does not put items into these empty containers.
-Containers whose distribution settings have been changed are not moved even if they are empty. This includes the perishables-only setting that the game automatically adds to cooler boxes.
-Containers that have contents, are locked, match IgnoredContainerPattern, are equipped or on the hotbar, and the toolbelt and containers in it are not moved either.
-
-------------------
+[hr][/hr]
 
 https://github.com/pocke/ElinSortInventoryMod
   </description>
